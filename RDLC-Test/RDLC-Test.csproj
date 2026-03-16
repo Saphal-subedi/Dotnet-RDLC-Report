@@ -1,0 +1,117 @@
+﻿
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net48</TargetFramework>
+		<RootNamespace>RDLC_Test</RootNamespace>
+		<AssemblyName>RDLC_Test</AssemblyName>
+
+		<!-- C# configuration -->
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!-- WinForms -->
+		<UseWindowsForms>true</UseWindowsForms>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="SecondRDLC.rdlc" />
+	  <None Remove="StudentReport.rdlc" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="SecondRDLC.rdlc" />
+	  <EmbeddedResource Include="StudentReport.rdlc" />
+	</ItemGroup>
+
+	<!-- RDLC Report Viewer -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1652.0" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Reference Include="System.Data.DataSetExtensions" />
+	</ItemGroup>
+
+	<!-- Settings file -->
+	<ItemGroup>
+		<Compile Update="AneeshFata.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>AneeshFata.xsd</DependentUpon>
+		</Compile>
+		<Compile Update="FinalDataSet.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>FinalDataSet.xsd</DependentUpon>
+		</Compile>
+		<Compile Update="GetStudentById.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>GetStudentById.xsd</DependentUpon>
+		</Compile>
+		<Compile Update="GetTopper.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>GetTopper.xsd</DependentUpon>
+		</Compile>
+		<Compile Update="Properties\Settings.Designer.cs">
+			<DesignTimeSharedInput>true</DesignTimeSharedInput>
+			<AutoGen>true</AutoGen>
+			<DependentUpon>Settings.settings</DependentUpon>
+		</Compile>
+		<Compile Update="RDLCDataSet.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>RDLCDataSet.xsd</DependentUpon>
+		</Compile>
+		<Compile Update="RDLCDataSet1.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>RDLCDataSet1.xsd</DependentUpon>
+		</Compile>
+		<Compile Update="RDLCDataSet2.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>RDLCDataSet2.xsd</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="AneeshFata.xsd">
+		  <Generator>MSDataSetGenerator</Generator>
+		  <LastGenOutput>AneeshFata.Designer.cs</LastGenOutput>
+		</None>
+		<None Update="FinalDataSet.xsd">
+		  <Generator>MSDataSetGenerator</Generator>
+		  <LastGenOutput>FinalDataSet.Designer.cs</LastGenOutput>
+		</None>
+		<None Update="GetStudentById.xsd">
+		  <Generator>MSDataSetGenerator</Generator>
+		  <LastGenOutput>GetStudentById.Designer.cs</LastGenOutput>
+		</None>
+		<None Update="GetTopper.xsd">
+		  <Generator>MSDataSetGenerator</Generator>
+		  <LastGenOutput>GetTopper.Designer.cs</LastGenOutput>
+		</None>
+		<None Update="Properties\Settings.settings">
+			<Generator>SettingsSingleFileGenerator</Generator>
+			<LastGenOutput>Settings.Designer.cs</LastGenOutput>
+		</None>
+		<None Update="RDLCDataSet.xsd">
+		  <Generator>MSDataSetGenerator</Generator>
+		  <LastGenOutput>RDLCDataSet.Designer.cs</LastGenOutput>
+		</None>
+		<None Update="RDLCDataSet1.xsd">
+		  <Generator>MSDataSetGenerator</Generator>
+		  <LastGenOutput>RDLCDataSet1.Designer.cs</LastGenOutput>
+		</None>
+		<None Update="RDLCDataSet2.xsd">
+		  <Generator>MSDataSetGenerator</Generator>
+		  <LastGenOutput>RDLCDataSet2.Designer.cs</LastGenOutput>
+		</None>
+	</ItemGroup>
+
+</Project>
+
